@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Explorer | Discover The World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8fafc;
+    color:#172033;
+}
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:rgba(10,24,42,.95);
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo span{color:#e9ae63;}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-size:13px;
+    transition:.3s;
+}
+
+nav a:hover{color:#e9ae63;}
+
+.menu-btn{
+    display:none;
+    color:white;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(5,20,35,.48),rgba(5,20,35,.65)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=2000');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:120px 10% 70px;
+    color:white;
+}
+
+.hero-content{max-width:750px;}
+
+.hero small{
+    color:#ffc477;
+    letter-spacing:5px;
+    font-weight:600;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:70px;
+    line-height:1.15;
+    margin:25px 0;
+}
+
+.hero p{
+    font-size:16px;
+    line-height:1.9;
+    max-width:600px;
+    color:#e1e8ef;
+}
+
+.btn{
+    display:inline-block;
+    background:#d89c52;
+    color:white;
+    padding:15px 30px;
+    border-radius:5px;
+    text-decoration:none;
+    margin-top:30px;
+    transition:.3s;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.btn:hover{
+    background:#ad7132;
+    transform:translateY(-3px);
+}
+
+section{padding:90px 8%;}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-heading small{
+    color:#c18a4b;
+    letter-spacing:4px;
+    font-weight:700;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    margin:12px 0;
+}
+
+.section-heading p{
+    color:#718096;
+    font-size:14px;
+}
+
+.search-box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+    display:flex;
+    gap:12px;
+    max-width:850px;
+    margin:-50px auto 30px;
+    position:relative;
+    z-index:5;
+}
+
+.search-box input{
+    flex:1;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    outline:none;
+    min-width:0;
+    font-family:inherit;
+}
+
+.search-box button{
+    padding:14px 25px;
+    background:#142b43;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.destination-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 25px rgba(0,0,0,.07);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 15px 35px rgba(0,0,0,.13);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    display:block;
+    transition:.4s;
+}
+
+.card:hover img{transform:scale(1.04);}
+
+.card-content{padding:23px;}
+
+.card-content small{
+    color:#c18a4b;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.card-content h3{
+    font-family:'Playfair Display',serif;
+    font-size:24px;
+    margin:8px 0;
+}
+
+.card-content p{
+    font-size:13px;
+    line-height:1.8;
+    color:#718096;
+}
+
+.card-content a{
+    display:inline-block;
+    color:#bd8545;
+    text-decoration:none;
+    margin-top:15px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.turkey{
+    background:#10283e;
+    color:white;
+}
+
+.turkey .section-heading p{color:#c3cfdb;}
+
+.turkey .card{color:#172033;}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.about h2{
+    font-family:'Playfair Display',serif;
+    font-size:43px;
+    margin:15px 0;
+}
+
+.about p{
+    color:#718096;
+    line-height:2;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.stats{
+    background:#142b43;
+    color:white;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+    gap:20px;
+}
+
+.stats h2{
+    color:#e9ae63;
+    font-size:38px;
+}
+
+.stats p{font-size:13px;color:#d0dbe5;}
+
+.package-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.package{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    border:1px solid #e8e8e8;
+    text-align:center;
+    transition:.3s;
+}
+
+.package:hover{
+    transform:translateY(-8px);
+    border-color:#d89c52;
+}
+
+.package h3{
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    margin:15px;
+}
+
+.package h2{
+    color:#c18a4b;
+    font-size:30px;
+}
+
+.package p{
+    color:#718096;
+    line-height:2;
+    font-size:13px;
+}
+
+.contact{
+    background:#10283e;
+    color:white;
+    text-align:center;
+}
+
+.contact p{
+    color:#c5d0dc;
+    margin:15px 0;
+}
+
+.contact form{
+    max-width:600px;
+    margin:30px auto;
+    display:grid;
+    gap:15px;
+}
+
+.contact input,.contact textarea{
+    padding:15px;
+    border:none;
+    border-radius:5px;
+    font-family:inherit;
+}
+
+.contact textarea{
+    height:120px;
+    resize:vertical;
+}
+
+footer{
+    background:#091827;
+    color:white;
+    padding:35px 8%;
+    text-align:center;
+}
+
+footer p{
+    font-size:12px;
+    color:#aebdca;
+    line-height:2;
+}
+
+footer span{color:#e9ae63;}
+
+@media(max-width:900px){
+    .destination-grid,.package-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .hero h1{font-size:55px;}
+    .about{grid-template-columns:1fr;}
+}
+
+@media(max-width:600px){
+    header{padding:16px 5%;}
+    .menu-btn{display:block;}
+    nav{
+        display:none;
+        position:absolute;
+        top:65px;
+        left:0;
+        width:100%;
+        background:#10283e;
+        flex-direction:column;
+        padding:25px;
+    }
+    nav.active{display:flex;}
+    .hero h1{font-size:43px;}
+    .hero{padding-left:7%;padding-right:7%;}
+    .destination-grid,.package-grid{
+        grid-template-columns:1fr;
+    }
+    .stats{grid-template-columns:repeat(2,1fr);}
+    section{padding:65px 6%;}
+    .section-heading h2{font-size:33px;}
+    .search-box{margin:-30px 15px 20px;flex-direction:column;}
+    .search-box button{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">WORLD<span>EXPLORER.</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#turkey">Turkey</a>
+        <a href="#about">About</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <small>DISCOVER THE BEAUTY OF OUR PLANET</small>
+        <h1>Explore The World, Discover Yourself.</h1>
+        <p>
+            Travel beyond boundaries and discover breathtaking destinations,
+            beautiful cultures, historical landmarks and unforgettable
+            adventures around the world.
+        </p>
+        <a href="#destinations" class="btn">Explore Destinations →</a>
+    </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput"
+    placeholder="Search a country or famous place...">
+    <button onclick="searchPlaces()">Search Places</button>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+    <div class="section-heading">
+        <small>EXPLORE THE PLANET</small>
+        <h2>Popular Destinations</h2>
+        <p>Discover the most beautiful places across the globe.</p>
+    </div>
+
+    <div class="destination-grid" id="destinationGrid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800">
+            <div class="card-content">
+                <small>TURKEY</small>
+                <h3>Istanbul</h3>
+                <p>Explore the magical city connecting Europe and Asia,
+                famous for its mosques, bazaars and Bosphorus views.</p>
+                <a href="https://en.wikipedia.org/wiki/Istanbul" target="_blank">Discover More →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800">
+            <div class="card-content">
+                <small>GREECE</small>
+                <h3>Santorini</h3>
+                <p>Enjoy white houses, blue domes and beautiful sunsets
+                overlooking the Aegean Sea.</p>
+                <a href="https://en.wikipedia.org/wiki/Santorini" target="_blank">Discover More →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800">
+            <div class="card-content">
+                <small>FRANCE</small>
+                <h3>Paris</h3>
+                <p>Discover the Eiffel Tower, romantic streets,
+                art museums and French culture.</p>
+                <a href="https://en.wikipedia.org/wiki/Paris" target="_blank">Discover More →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800">
+            <div class="card-content">
+                <small>ITALY</small>
+                <h3>Venice</h3>
+                <p>Experience romantic canals, historic architecture
+                and unforgettable Italian beauty.</p>
+                <a href="https://en.wikipedia.org/wiki/Venice" target="_blank">Discover More →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800">
+            <div class="card-content">
+                <small>SWITZERLAND</small>
+                <h3>Swiss Alps</h3>
+                <p>Explore snowy mountains, peaceful lakes,
+                green valleys and stunning landscapes.</p>
+                <a href="https://en.wikipedia.org/wiki/Swiss_Alps" target="_blank">Discover More →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800">
+            <div class="card-content">
+                <small>JAPAN</small>
+                <h3>Kyoto</h3>
+                <p>Discover traditional temples, Japanese gardens,
+                cherry blossoms and historic streets.</p>
+                <a href="https://en.wikipedia.org/wiki/Kyoto" target="_blank">Discover More →</a>
+            </div>
+        </div>
+
+        <!-- <div class="card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800">
+            <div class="card-content">
+                <small>UAE</small>
+                <h3>Dubai</h3>
+                <p>Visit modern skyscrapers, luxury shopping,
+                desert landscapes and the Burj Khalifa.</p>
+                <a href="https://en.wikipedia.org/wiki/Dubai" target="_blank">Discover More →</a>
+            </div>
+        </div> -->
+
+        <!-- <div class="card">
+            <img src="https://images.unsplash.com/photo-1565560222291-55c4b5e2f1b2?w=800">
+            <div class="card-content">
+                <small>PAKISTAN</small>
+                <h3>Hunza Valley</h3>
+                <p>Discover mountain beauty, peaceful villages,
+                crystal-clear rivers and amazing scenery.</p>
+                <a href="c:\Users\MUHAMMAD ASHRAF\Downloads\feeqo-mountain-10321862.jpg" target="_blank">Discover More →</a>
+            </div>
+        </div> -->
+
+        <!-- <div class="card">
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800">
+            <div class="card-content">
+                <small>THAILAND</small>
+                <h3>Phuket</h3>
+                <p>Enjoy tropical beaches, turquoise waters,
+                island adventures and beautiful sunsets.</p>
+                <a href="https://en.wikipedia.org/wiki/Phuket_province" target="_blank">Discover More →</a>
+            </div>
+        </div> -->
+
+    </div>
+</section>
+
+<!-- TURKEY SPECIAL -->
+<section class="turkey" id="turkey">
+    <div class="section-heading">
+        <small>THE BEAUTY OF TURKEY</small>
+        <h2>Discover Amazing Turkey</h2>
+        <p>Explore Turkey's historic cities and breathtaking destinations.</p>
+    </div>
+
+    <div class="destination-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1570939274717-7eda259b50ed?w=800">
+            <div class="card-content">
+                <small>TURKEY • HISTORY</small>
+                <h3>Cappadocia</h3>
+                <p>Famous for magical landscapes, rock formations
+                and colourful hot air balloons.</p>
+                <a href="https://en.wikipedia.org/wiki/Cappadocia" target="_blank">Explore Cappadocia →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=800">
+            <div class="card-content">
+                <small>TURKEY • NATURE</small>
+                <h3>Pamukkale</h3>
+                <p>Known for its beautiful white mineral terraces
+                and thermal water pools.</p>
+                <a href="https://en.wikipedia.org/wiki/Pamukkale" target="_blank">Explore Pamukkale →</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=800">
+            <div class="card-content">
+                <small>TURKEY • CITY</small>
+                <h3>Antalya</h3>
+                <p>A stunning coastal destination with beaches,
+                waterfalls and historical streets.</p>
+                <a href="https://en.wikipedia.org/wiki/Antalya" target="_blank">Explore Antalya →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1000">
+
+        <div>
+            <small style="color:#c18a4b;letter-spacing:3px;">
+                ABOUT OUR WORLD
+            </small>
+
+            <h2>Travel Is More Than Just Visiting Places.</h2>
+
+            <p>
+                The world is full of extraordinary destinations,
+                different cultures, amazing traditions and beautiful
+                natural wonders.
+            </p>
+
+            <p>
+                World Explorer is a travel discovery website designed
+                to introduce people to famous destinations and inspire
+                them to learn about the beauty of our planet.
+            </p>
+
+            <p>
+                From the historic streets of Istanbul to the snowy
+                mountains of Switzerland, every destination has a
+                unique story waiting to be discovered.
+            </p>
+
+            <a href="#destinations" class="btn">Start Exploring</a>
+        </div>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<div class="stats">
+    <div>
+        <h2>50+</h2>
+        <p>Countries to Explore</p>
+    </div>
+    <div>
+        <h2>200+</h2>
+        <p>Beautiful Places</p>
+    </div>
+    <div>
+        <h2>100+</h2>
+        <p>Travel Guides</p>
+    </div>
+    <div>
+        <h2>24/7</h2>
+        <p>Travel Inspiration</p>
+    </div>
+</div>
+
+<!-- PACKAGES -->
+<section id="packages">
+    <div class="section-heading">
+        <small>PLAN YOUR JOURNEY</small>
+        <h2>Explore Travel Ideas</h2>
+        <p>Find inspiration for your next unforgettable adventure.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="package">
+            <h3>City Explorer</h3>
+            <h2>3–5 Days</h2>
+            <p>Explore famous cities, historical landmarks,
+            local markets and cultural attractions.</p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+
+        <div class="package">
+            <h3>Nature Escape</h3>
+            <h2>5–7 Days</h2>
+            <p>Discover beautiful mountains, peaceful lakes,
+            green valleys and breathtaking scenery.</p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+
+        <div class="package">
+            <h3>World Adventure</h3>
+            <h2>7–10 Days</h2>
+            <p>Explore international destinations, different
+            cultures and amazing tourist attractions.</p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRAVEL TIPS -->
+<section style="background:#edf2f6;">
+    <div class="section-heading">
+        <small>TRAVEL SMART</small>
+        <h2>Essential Travel Tips</h2>
+        <p>A few simple tips to make every journey memorable.</p>
+    </div>
+
+    <div class="destination-grid">
+
+        <div class="card">
+            <div class="card-content">
+                <h3>01. Plan Ahead</h3>
+                <p>Research your destination, transportation,
+                accommodation and important attractions before travelling.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>02. Respect Cultures</h3>
+                <p>Learn about local traditions, customs,
+                languages and cultural practices.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>03. Travel Safely</h3>
+                <p>Keep important documents secure and
+                follow local travel and safety guidelines.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>Let's Explore Together</h2>
+        <p>Have a destination in mind? Send us a message.</p>
+    </div>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Full Name" required>
+        <input type="email" placeholder="Your Email Address" required>
+        <input type="text" placeholder="Your Favourite Destination">
+        <textarea placeholder="Write Your Message..." required></textarea>
+        <button class="btn" type="submit">Send Message →</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>WORLD<span>EXPLORER.</span></h2>
+    <p>Discover. Explore. Experience.</p>
+    <p>Explore the beauty of our planet, one destination at a time.</p>
+    <p>© 2026 World Explorer. All Rights Reserved.</p>
+    <p>Designed & Developed with creativity.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+function searchPlaces(){
+    let input=document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+    let cards=document.querySelectorAll(".destination-grid .card");
+    let found=0;
+
+    cards.forEach(card=>{
+        let content=card.innerText.toLowerCase();
+
+        if(content.includes(input)){
+            card.style.display="";
+            found++;
+        }else{
+            card.style.display="none";
+        }
+    });
+
+    if(input===""){
+        cards.forEach(card=>card.style.display="");
+        return;
+    }
+
+    if(found===0){
+        alert("No destination found. Try another country or place!");
+    }else{
+        document.getElementById("destinations").scrollIntoView({
+            behavior:"smooth"
+        });
+    }
+}
+
+document.getElementById("searchInput")
+.addEventListener("keydown",function(e){
+    if(e.key==="Enter") searchPlaces();
+});
+
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+    e.preventDefault();
+    alert("Thank you! Your message has been received in this demo.");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
